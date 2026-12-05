@@ -1,0 +1,245 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #24354b;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 16px;
+}
+
+header {
+    background: #254b73;
+    color: white;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.tarjeta {
+    background: white;
+    padding: 24px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+input, select {
+    border: 1px solid #bec8d3;
+}
+
+button {
+    background: #2864a5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #194a7f;
+}
+
+.secundario {
+    background: #657487;
+}
+
+.alumno {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f5f7fa;
+    border-radius: 5px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        margin: 8px auto;
+        padding: 10px;
+    }
+
+    .tarjeta {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+/* GESTION DE CURSOS */
+
+.modulo-admin {
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #d6dde6;
+}
+
+.crud-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-cursos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 480px;
+}
+
+.tabla-cursos th {
+    background: #254b73;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.tabla-cursos td {
+    padding: 10px;
+    border-bottom: 1px solid #d6dde6;
+}
+
+.boton-accion {
+    display: inline-block;
+    width: auto;
+    padding: 8px 12px;
+    margin: 3px;
+    font-size: 14px;
+}
+
+.boton-accion.peligro {
+    background: #b63c3c;
+}
+
+.boton-accion.peligro:hover {
+    background: #922828;
+}
+
+@media (max-width: 600px) {
+    .crud-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+
+/* ==================================
+   GESTION DE ALUMNOS
+   ================================== */
+
+#modulo-alumnos {
+    margin-top: 30px;
+}
+
+#modulo-alumnos h3 {
+    color: #24354b;
+}
+
+.tabla-alumnos {
+    min-width: 700px;
+}
+
+.tabla-alumnos td {
+    vertical-align: middle;
+}
+
+.tabla-alumnos td:nth-child(3) {
+    font-weight: 500;
+}
+
+#guardar-alumno:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .tabla-alumnos {
+        min-width: 650px;
+    }
+
+    #modulo-alumnos {
+        margin-top: 20px;
+    }
+}
+
+/* ==================================
+   GESTION DE USUARIOS
+   ================================== */
+
+#modulo-usuarios {
+    margin-top: 30px;
+}
+
+#modulo-usuarios h3 {
+    color: #24354b;
+}
+
+#modulo-usuarios .ayuda-formulario {
+    font-size: 13px;
+    color: #657487;
+    margin: 0 0 15px;
+}
+
+#cursos-usuario {
+    min-height: 110px;
+    background: white;
+}
+
+.tabla-usuarios {
+    min-width: 1050px;
+}
+
+.tabla-usuarios td {
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+#guardar-usuario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    #modulo-usuarios {
+        margin-top: 20px;
+    }
+
+    .tabla-usuarios {
+        min-width: 950px;
+    }
+}

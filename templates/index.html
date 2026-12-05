@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Asistencia Escolar</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+    <main class="contenedor">
+        <header>
+            <h1>Sistema de Asistencia Escolar</h1>
+        </header>
+
+        <section id="seccion-login" class="tarjeta">
+            <h2>Inicio de sesión</h2>
+            <form id="form-login">
+                <label for="usuario">Usuario</label>
+                <input id="usuario" required>
+
+                <label for="password">Contraseña</label>
+                <input id="password" type="password" required>
+
+                <button type="submit">Ingresar</button>
+            </form>
+        </section>
+
+        <section id="panel" class="tarjeta" hidden>
+            <h2 id="titulo-panel"></h2>
+
+            <div id="panel-profesor" hidden>
+                <h3>Registrar asistencia</h3>
+
+                <label for="curso">Curso</label>
+                <select id="curso"></select>
+
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha">
+
+                <div id="lista-alumnos"></div>
+
+                <button id="guardar" type="button">
+                    Guardar asistencia
+                </button>
+            </div>
+
+            <div id="panel-admin" hidden>
+                <h3>Eventos de seguridad</h3>
+                <button id="ver-eventos" type="button">
+                    Consultar eventos
+                </button>
+                <pre id="resultado-eventos"></pre>
+
+<!-- GESTION DE ALUMNOS -->
+
+<section class="modulo-admin" id="modulo-alumnos">
+
+    <h3>Gestión de Alumnos</h3>
+    <p>Crear, consultar, modificar y desactivar alumnos.</p>
+
+    <form id="form-alumno">
+
+        <div class="crud-grid">
+            <div>
+                <label for="codigo-alumno">
+                    Código del alumno
+                </label>
+                <input
+                    type="text"
+                    id="codigo-alumno"
+                    placeholder="Ej.: A003"
+                    maxlength="20"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="curso-alumno">Curso</label>
+                <select id="curso-alumno" required>
+                    <option value="">
+                        Selecciona un curso
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="crud-grid">
+            <div>
+                <label for="nombres-alumno">Nombres</label>
+                <input
+                    type="text"
+                    id="nombres-alumno"
+                    placeholder="Ej.: Camila"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="apellidos-alumno">Apellidos</label>
+                <input
+                    type="text"
+                    id="apellidos-alumno"
+                    placeholder="Ej.: González"
+                    maxlength="100"
+                    required
+                >
+            </div>
+        </div>
+
+        <button type="submit" id="guardar-alumno">
+            Crear alumno
+        </button>
+
+        <button
+            type="button"
+            id="cancelar-edicion-alumno"
+            class="secundario"
+            hidden
+        >
+            Cancelar edición
+        </button>
+
+    </form>
+
+    <h3>Alumnos registrados</h3>
+
+    <div class="tabla-responsive">
+        <table class="tabla-cursos tabla-alumnos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Código</th>
+                    <th>Alumno</th>
+                    <th>Curso</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-alumnos-admin">
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- FIN GESTION DE ALUMNOS -->
+
+<!-- ==================================== -->
+<!-- GESTION DE USUARIOS -->
+<!-- ==================================== -->
+
+<section class="modulo-admin" id="modulo-usuarios">
+
+    <h3>Gestión de Usuarios</h3>
+    <p>Crear, editar, desactivar y asignar cursos a profesores.</p>
+
+    <form id="form-usuario">
+
+        <label for="nombre-usuario-form">Nombre completo</label>
+        <input
+            type="text"
+            id="nombre-usuario-form"
+            placeholder="Ej.: Carlos Pérez"
+            maxlength="100"
+            required
+        >
+
+        <div class="crud-grid">
+            <div>
+                <label for="correo-usuario">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correo-usuario"
+                    placeholder="Ej.: profesor@ejemplo.test"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="login-usuario">Nombre de usuario</label>
+                <input
+                    type="text"
+                    id="login-usuario"
+                    placeholder="Ej.: profesor2"
+                    maxlength="50"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="crud-grid">
+            <div>
+                <label for="rol-usuario">Rol</label>
+                <select id="rol-usuario" required>
+                    <option value="2">Profesor</option>
+                    <option value="1">Administrador</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="clave-usuario">Contraseña</label>
+                <input
+                    type="password"
+                    id="clave-usuario"
+                    placeholder="Mínimo 8 caracteres"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+        </div>
+
+        <div id="asignacion-cursos">
+            <label for="cursos-usuario">
+                Cursos asignados al profesor
+            </label>
+
+            <select id="cursos-usuario" multiple size="4">
+            </select>
+
+            <p class="ayuda-formulario">
+                Puedes seleccionar varios cursos usando Ctrl + clic.
+                Debes elegir al menos uno para un profesor.
+            </p>
+        </div>
+
+        <button type="submit" id="guardar-usuario">
+            Crear usuario
+        </button>
+
+        <button
+            type="button"
+            id="cancelar-edicion-usuario"
+            class="secundario"
+            hidden
+        >
+            Cancelar edición
+        </button>
+
+    </form>
+
+    <h3>Usuarios registrados</h3>
+
+    <div class="tabla-responsive">
+        <table class="tabla-cursos tabla-usuarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Cursos</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-usuarios-admin">
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- FIN GESTION DE USUARIOS -->
+
+<!-- GESTION DE CURSOS -->
+
+<section class="modulo-admin">
+    <h3>Gestión de Cursos</h3>
+    <p>Crear, consultar, modificar y desactivar cursos.</p>
+
+    <form id="form-curso">
+        <div class="crud-grid">
+            <div>
+                <label for="nivel-curso">Nivel</label>
+                <input
+                    type="text"
+                    id="nivel-curso"
+                    placeholder="Ej.: 2° Medio"
+                    maxlength="80"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="letra-curso">Letra</label>
+                <input
+                    type="text"
+                    id="letra-curso"
+                    placeholder="Ej.: B"
+                    maxlength="1"
+                    required
+                >
+            </div>
+        </div>
+
+        <button type="submit" id="guardar-curso">
+            Crear curso
+        </button>
+
+        <button
+            type="button"
+            id="cancelar-edicion"
+            class="secundario"
+            hidden
+        >
+            Cancelar edición
+        </button>
+    </form>
+
+    <h3>Cursos registrados</h3>
+
+    <div class="tabla-responsive">
+        <table class="tabla-cursos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Curso</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-cursos-admin">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- FIN GESTION DE CURSOS -->
+
+</div> <!-- FIN PANEL ADMINISTRADOR -->
+
+            <button id="salir" type="button" class="secundario">
+                Cerrar sesión
+            </button>
+        </section>
+
+        <p id="mensaje" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Restablecer contraseña</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+                 filename='estilos.css') }}">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Restablecer contraseña</h1>
+
+        {% if mensaje %}
+            <p role="status">{{ mensaje }}</p>
+        {% endif %}
+
+        {% if valido %}
+            <form method="POST">
+                <label for="password">
+                    Nueva contraseña
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="10"
+                    maxlength="128"
+                    required>
+
+                <label for="confirmar">
+                    Confirmar contraseña
+                </label>
+                <input
+                    type="password"
+                    id="confirmar"
+                    name="confirmar"
+                    minlength="10"
+                    maxlength="128"
+                    required>
+
+                <button type="submit">
+                    Cambiar contraseña
+                </button>
+            </form>
+        {% endif %}
+
+        <p><a href="/">Volver al inicio</a></p>
+    </main>
+</body>
+</html>
